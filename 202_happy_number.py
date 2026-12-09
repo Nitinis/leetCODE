@@ -1,13 +1,15 @@
 class Solution:
     def isHappy(self, n: int) -> bool:
-        seen = set()
-        
-        while n != 1 and n not in seen:
-            seen.add(n)
-            total = 0
-            while n > 0:
-                total += (n % 10) ** 2
+        List = []
+        while n not in List:
+            List.append(n)
+            sums = 0
+            while n>0:
+                sums += (n%10)**2
                 n //= 10
-            n = total
+
+            if sums == 1:
+                return True
             
-        return n == 1
+            n = sums
+        return False
