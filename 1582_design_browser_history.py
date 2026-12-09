@@ -1,20 +1,37 @@
+class Node:
+    def __init__(self, val: str):
+        self.val = val
+        self.next = None
+        self.prev = None
+
 class BrowserHistory:
+
     def __init__(self, homepage: str):
-        self.history = [homepage]
-        self.curr = 0
+        self.curr = Node(homepage)
 
     def visit(self, url: str) -> None:
-        # Current page ke aage ki saari forward history hata dein
-        self.history = self.history[:self.curr + 1]
-        self.history.append(url)
-        self.curr += 1
+        nxt = Node(url)
+        self.curr.next = nxt
+        nxt.prev = self.curr
+        self.curr = self.curr.next
+        
 
     def back(self, steps: int) -> str:
-        # 0 se peeche nahi ja sakte
-        self.curr = max(0, self.curr - steps)
-        return self.history[self.curr]
+        while self.curr.prev and steps>0:
+            steps -= 1
+            self.curr = self.curr.prev
+        return self.curr.val
 
     def forward(self, steps: int) -> str:
-        # List ke end se aage nahi ja sakte
-        self.curr = min(len(self.history) - 1, self.curr + steps)
-        return self.history[self.curr]
+        while self.curr.next and steps > 0:
+            steps -= 1
+            self.curr = self.curr.next
+        return self.curr.val
+        
+
+
+# Your BrowserHistory object will be instantiated and called as such:
+# obj = BrowserHistory(homepage)
+# obj.visit(url)
+# param_2 = obj.back(steps)
+# param_3 = obj.forward(steps)
